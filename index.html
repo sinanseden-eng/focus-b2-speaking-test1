@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCE Speaking: 40-Minute Practice (Pro Mode)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .timer-display { font-variant-numeric: tabular-nums; }
+        .card { transition: all 0.3s ease; }
+        .card.active { border-left: 6px solid #4f46e5; background-color: #f8fafc; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div>
+                <h1 class="text-lg font-bold">🗣️ FCE Speaking (Pro Mode)</h1>
+                <p class="text-xs text-indigo-200">High-Intensity Exam Prep</p>
+            </div>
+            <div class="text-sm bg-indigo-800 px-3 py-1 rounded-full border border-indigo-600">
+                Total: <span id="total-timer" class="font-mono font-bold text-yellow-300">40:00</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- Intro / Setup -->
+        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-slate-400">
+            <h2 class="text-xl font-bold text-slate-800 mb-2">🛠️ Setup Phase (2 Mins)</h2>
+            <ul class="list-disc list-inside text-slate-600 mb-4 text-sm">
+                <li>Form pairs: <strong>Student A</strong> and <strong>Student B</strong>.</li>
+                <li><strong>Materials:</strong> Open <em>'Speaking Test 1 Pictures.pdf'</em> (Students) & <em>'Instructions.pdf'</em> (Teacher).</li>
+            </ul>
+            <button onclick="startTimer('setup-timer', 120)" class="bg-slate-600 text-white px-4 py-2 rounded-lg hover:bg-slate-700 font-semibold text-sm">Start Setup Timer</button>
+            <span id="setup-timer" class="ml-3 font-mono text-lg font-bold text-slate-600">02:00</span>
+        </div>
+
+        <!-- Part 1 -->
+        <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 cursor-pointer hover:bg-slate-50" onclick="toggleSection('part1')">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-indigo-700">Part 1: The "+2 Detail" Game</h2>
+                    <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded">5 Minutes</span>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">Rule: Never give a short answer.</p>
+            </div>
+            
+            <div id="part1" class="hidden border-t border-slate-100 p-6 bg-indigo-50/50">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-sm text-slate-600 max-w-lg">
+                        <strong>The Challenge:</strong> You cannot just answer "Yes" or "Italy". You must add <strong>TWO extra details</strong> (Reasons, Examples, or Feelings) for every answer.
+                        <br><em class="text-xs text-indigo-500">Example: "I'm from Rome. It's a chaotic city [Detail 1], but the food is amazing [Detail 2]."</em>
+                    </div>
+                    <div class="flex items-center">
+                        <span id="p1-timer" class="mr-3 font-mono text-xl font-bold text-indigo-600">05:00</span>
+                        <button onclick="startTimer('p1-timer', 300)" class="bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 text-sm">Start</button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100">
+                        <span class="badge bg-indigo-100 text-indigo-600 mb-2">Student A asks B</span>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li>"Where are you from?"</li>
+                            <li>"Do you prefer short breaks or long holidays? Why?"</li>
+                            <li>"Who do you normally spend your weekends with?"</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100">
+                        <span class="badge bg-indigo-100 text-indigo-600 mb-2">Student B asks A</span>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li>"What is the most difficult subject you've studied?"</li>
+                            <li>"Tell us what you do when you get home from school/work."</li>
+                            <li>"Do you like to have a snack while you study?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 2 -->
+        <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 cursor-pointer hover:bg-slate-50" onclick="toggleSection('part2')">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-green-700">Part 2: The "Linker Listener"</h2>
+                    <span class="text-xs font-bold bg-green-100 text-green-700 px-2 py-1 rounded">12 Minutes</span>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">Focus: Cohesion & Contrast</p>
+            </div>
+            
+            <div id="part2" class="hidden border-t border-slate-100 p-6 bg-green-50/50">
+                <div class="bg-green-100 border border-green-200 text-green-800 p-3 rounded mb-6 text-sm">
+                    <strong>The Challenge:</strong> While one student speaks, the listening student must count how many <strong>linking words</strong> (e.g., <em>Whereas, While, Both, However, In contrast</em>) are used. Aim for at least 3!
+                </div>
+
+                <!-- Round 1 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-800">Round 1: Student A Speaks</h3>
+                        <div>
+                            <span id="p2a-timer" class="mr-2 font-mono font-bold text-green-600">01:00</span>
+                            <button onclick="startTimer('p2a-timer', 60)" class="bg-green-600 text-white px-2 py-1 rounded text-xs">Start 1 Min</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-green-500 shadow-sm">
+                        <p class="text-sm font-bold text-slate-500 mb-2">📂 Open Pictures PDF - Page 1 (Sharing)</p>
+                        <p class="mb-2"><strong>Question:</strong> "Compare the photos and say <u>why people have decided to share</u>."</p>
+                        <p class="text-xs text-green-700 font-semibold">Student B: Count the linkers!</p>
+                        <hr class="my-2 border-slate-100">
+                        <p class="text-xs text-slate-500"><strong>Follow-up (B):</strong> "Do you like sharing your things?" (30s)</p>
+                    </div>
+                </div>
+
+                <!-- Round 2 -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-800">Round 2: Student B Speaks</h3>
+                        <div>
+                            <span id="p2b-timer" class="mr-2 font-mono font-bold text-green-600">01:00</span>
+                            <button onclick="startTimer('p2b-timer', 60)" class="bg-green-600 text-white px-2 py-1 rounded text-xs">Start 1 Min</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-green-500 shadow-sm">
+                        <p class="text-sm font-bold text-slate-500 mb-2">📂 Open Pictures PDF - Page 2 (Reading)</p>
+                        <p class="mb-2"><strong>Question:</strong> "Compare the photos and say <u>why people have chosen to read here</u>."</p>
+                        <p class="text-xs text-green-700 font-semibold">Student A: Count the linkers!</p>
+                        <hr class="my-2 border-slate-100">
+                        <p class="text-xs text-slate-500"><strong>Follow-up (A):</strong> "Do you prefer e-books or paper books?" (30s)</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Part 3 -->
+        <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 cursor-pointer hover:bg-slate-50" onclick="toggleSection('part3')">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-blue-700">Part 3: "Devil's Advocate"</h2>
+                    <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded">4 Minutes</span>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">Discuss & Decide • PDF Page 3</p>
+            </div>
+            
+            <div id="part3" class="hidden border-t border-slate-100 p-6 bg-blue-50/50">
+                <div class="bg-blue-100 border border-blue-200 text-blue-800 p-3 rounded mb-4 text-sm">
+                    <strong>The Challenge:</strong> Do not just agree! For the first minute, you must politely <strong>disagree</strong> or suggest a better alternative for every point your partner makes.
+                    <br><em>Useful phrases: "I see your point, but...", "On the other hand...", "Don't you think that...?"</em>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-sm uppercase text-slate-500 mb-2">Phase 1: Debate (2 Mins)</h4>
+                        <p class="text-sm mb-3"><strong>"Why might these ideas be attractive?"</strong></p>
+                        <div class="flex items-center">
+                            <button onclick="startTimer('p3a-timer', 120)" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 text-xs">Start Timer</button>
+                            <span id="p3a-timer" class="ml-3 font-mono text-lg font-bold text-blue-600">02:00</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm uppercase text-slate-500 mb-2">Phase 2: Agree (1 Min)</h4>
+                        <p class="text-sm mb-3"><strong>"Which idea is the BEST?"</strong> (Now you must agree!)</p>
+                        <div class="flex items-center">
+                            <button onclick="startTimer('p3b-timer', 60)" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 text-xs">Start Timer</button>
+                            <span id="p3b-timer" class="ml-3 font-mono text-lg font-bold text-blue-600">01:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 4 -->
+        <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 cursor-pointer hover:bg-slate-50" onclick="toggleSection('part4')">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-purple-700">Part 4: The "O.R.E." Method</h2>
+                    <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2 py-1 rounded">4 Minutes</span>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">Deep Dive Questions</p>
+            </div>
+            
+            <div id="part4" class="hidden border-t border-slate-100 p-6 bg-purple-50/50">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="text-sm text-slate-600 max-w-md">
+                        <strong>The Challenge:</strong> Structure every answer using <strong>O.R.E.</strong>:
+                        <ul class="flex gap-2 mt-1 font-bold text-xs">
+                            <li class="bg-white px-2 py-1 rounded border">O = Opinion</li>
+                            <li class="bg-white px-2 py-1 rounded border">R = Reason</li>
+                            <li class="bg-white px-2 py-1 rounded border">E = Example</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span id="p4-timer" class="mr-2 font-mono font-bold text-purple-600">04:00</span>
+                        <button onclick="startTimer('p4-timer', 240)" class="bg-purple-600 text-white px-3 py-1 rounded text-xs">Start</button>
+                    </div>
+                </div>
+                
+                <ul class="space-y-3">
+                    <li class="bg-white p-3 rounded shadow-sm border-l-4 border-purple-400 text-sm">"Some people say it's impossible to concentrate when there's noise around you. What do you think?"</li>
+                    <li class="bg-white p-3 rounded shadow-sm border-l-4 border-purple-400 text-sm">"Do you think teenagers should be allowed to go everywhere alone? Why/Why not?"</li>
+                    <li class="bg-white p-3 rounded shadow-sm border-l-4 border-purple-400 text-sm">"How important is it for young people to be able to buy fashionable clothes?"</li>
+                    <li class="bg-white p-3 rounded shadow-sm border-l-4 border-purple-400 text-sm">"What's more important: taking part in a competition or winning it?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="bg-slate-800 text-white p-6 rounded-xl shadow-md text-center">
+            <h2 class="text-xl font-bold mb-2">🏁 Feedback Time</h2>
+            <p class="text-sm text-slate-300">Did you stick to the rules? (2 Details? Linking words? O.R.E structure?)<br>Well done!</p>
+        </div>
+
+    </main>
+
+    <script>
+        // Collapsible Sections
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            const parent = section.parentElement;
+            
+            // Close others
+            document.querySelectorAll('[id^="part"]').forEach(el => {
+                if (el.id !== id && !el.classList.contains('hidden')) {
+                    el.classList.add('hidden');
+                    el.parentElement.classList.remove('active');
+                }
+            });
+
+            if (section.classList.contains('hidden')) {
+                section.classList.remove('hidden');
+                parent.classList.add('active');
+            } else {
+                section.classList.add('hidden');
+                parent.classList.remove('active');
+            }
+        }
+
+        // Timer Logic
+        let intervals = {};
+
+        function startTimer(elementId, seconds) {
+            if (intervals[elementId]) clearInterval(intervals[elementId]);
+
+            const display = document.getElementById(elementId);
+            let remaining = seconds;
+
+            updateDisplay(display, remaining);
+
+            intervals[elementId] = setInterval(() => {
+                remaining--;
+                updateDisplay(display, remaining);
+
+                if (remaining <= 0) {
+                    clearInterval(intervals[elementId]);
+                    display.innerText = "00:00";
+                    display.classList.add('text-red-500');
+                }
+            }, 1000);
+        }
+
+        function updateDisplay(element, seconds) {
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            element.innerText = `${m}:${s}`;
+        }
+
+        // Global Total Timer
+        let totalTime = 40 * 60;
+        const totalDisplay = document.getElementById('total-timer');
+        setInterval(() => {
+            if (totalTime > 0) {
+                totalTime--;
+                updateDisplay(totalDisplay, totalTime);
+            }
+        }, 1000);
+
+    </script>
+</body>
+</html>
